@@ -58,7 +58,7 @@ solarscan/
 | 1 | Backend foundation | ✅ done (29 tests, 95% cov) |
 | 2 | Scan ingest + validation (V-01..V-07) | ✅ done (49 tests, 93% cov) |
 | 3 | Android MVP | pending |
-| 4 | Exports + supervisor console | backend ✅ (exports + round-trip + WS live feed); React console pending |
+| 4 | Exports + supervisor console | ✅ done (exports + round-trip + WS + React console) |
 | 5 | End-of-string/plant rules + sign-off | ✅ done (rules + sign-off gate) |
 | 6 | Hardening + docs | pending |
 
