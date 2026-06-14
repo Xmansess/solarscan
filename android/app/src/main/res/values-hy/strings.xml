@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SolarScan</string>
+    <string name="sign_in">Մուտք</string>
+    <string name="select_plant">Ընտրեք կայանը</string>
+    <string name="sync_now">Համաժամեցնել</string>
+    <string name="next_position">Հաջորդ դիրքը</string>
+    <string name="scans_today">Այսօրվա սկանավորումներ</string>
+    <string name="recent_scans">Վերջին սկանավորումները</string>
+</resources>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SolarScan</string>
+    <string name="sign_in">Sign in</string>
+    <string name="select_plant">Select plant</string>
+    <string name="sync_now">Sync now</string>
+    <string name="next_position">Next position</string>
+    <string name="scans_today">Scans today</string>
+    <string name="recent_scans">Recent scans</string>
+</resources>

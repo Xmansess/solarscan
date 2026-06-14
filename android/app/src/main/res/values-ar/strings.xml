@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SolarScan</string>
+    <string name="sign_in">تسجيل الدخول</string>
+    <string name="select_plant">اختر المحطة</string>
+    <string name="sync_now">مزامنة</string>
+    <string name="next_position">الموضع التالي</string>
+    <string name="scans_today">عمليات المسح اليوم</string>
+    <string name="recent_scans">عمليات المسح الأخيرة</string>
+</resources>
