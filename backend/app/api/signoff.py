@@ -15,6 +15,7 @@ from app.models.enums import AnomalyStatus, Severity, UserRole
 from app.schemas.signoff import SignOffCreate, SignOffRead
 from app.services.rules import plant_stats
 from app.services.scan_ingest import ensure_user
+from app.ws.events import publish
 
 router = APIRouter(prefix="/plants/{plant_id}", tags=["signoff"])
 
@@ -56,6 +57,7 @@ async def create_signoff(
     db.add(signoff)
     await db.commit()
     await db.refresh(signoff)
+    await publish(plant_id, "signoff", {"id": str(signoff.id), "scope": signoff.scope.value})
     return signoff
 
 

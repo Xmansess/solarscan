@@ -20,7 +20,9 @@ from app.schemas.scan import (
     ScanResultRead,
     ScanUpdate,
 )
+from app.services.rules import plant_stats
 from app.services.scan_ingest import ScanResult, ingest_scan
+from app.ws.events import publish
 
 router = APIRouter(prefix="/plants/{plant_id}/scans", tags=["scans"])
 
@@ -56,6 +58,16 @@ async def create_scan(
     plant = await get_plant_or_404(db, plant_id)
     result = await ingest_scan(db, plant, user, body)
     await db.commit()
+    await publish(plant_id, "scan", {
+        "scan_id": str(result.scan.id), "serial": result.scan.serial,
+        "blocked": result.blocked, "status": result.status,
+    })
+    for anomaly in result.anomalies:
+        await publish(plant_id, "anomaly", {
+            "id": str(anomaly.id), "type": anomaly.type.value,
+            "severity": anomaly.severity.value, "scan_id": str(result.scan.id),
+        })
+    await publish(plant_id, "progress", await plant_stats(db, plant_id))
     return _to_result_read(result)
 
 
@@ -69,6 +81,7 @@ async def bulk_scans(
     plant = await get_plant_or_404(db, plant_id)
     results = [await ingest_scan(db, plant, user, s) for s in body.scans]
     await db.commit()
+    await publish(plant_id, "progress", await plant_stats(db, plant_id))
     reads = [_to_result_read(r) for r in results]
     return BulkScanResponse(
         results=reads,

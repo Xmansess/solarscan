@@ -51,7 +51,8 @@ source = ["app"]
 concurrency = ["thread", "greenlet"]
 omit = [
     "app/tests/*",
-    "app/ws/*",
+    "app/ws/live.py",
+    "app/ws/events.py",
 ]
 
 [tool.coverage.report]

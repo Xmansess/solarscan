@@ -14,6 +14,7 @@ from app.models.enums import AnomalyStatus, AnomalyType, Severity, UserRole
 from app.schemas.anomaly import AnomalyRead, AnomalyResolve
 from app.schemas.signoff import RecomputeResult
 from app.services.rules import recompute_anomalies
+from app.ws.events import publish
 
 router = APIRouter(prefix="/plants/{plant_id}/anomalies", tags=["anomalies"])
 
@@ -70,4 +71,5 @@ async def resolve_anomaly(
     anomaly.resolved_by = user.user_id
     await db.commit()
     await db.refresh(anomaly)
+    await publish(plant_id, "anomaly", {"id": str(anomaly.id), "status": anomaly.status.value})
     return anomaly

@@ -10,6 +10,7 @@ from app.api.router import api_router
 from app.core.config import settings
 from app.core.db import engine
 from app.core.logging import configure_logging
+from app.ws.live import router as ws_router
 
 configure_logging()
 
@@ -38,6 +39,7 @@ app.add_middleware(
 )
 
 app.include_router(api_router, prefix="/api")
+app.include_router(ws_router)  # WS /api/plants/{plant_id}/live
 
 
 @app.get("/health", tags=["meta"])
