@@ -12,6 +12,8 @@ from app.core.security import Principal
 from app.models import Anomaly
 from app.models.enums import AnomalyStatus, AnomalyType, Severity, UserRole
 from app.schemas.anomaly import AnomalyRead, AnomalyResolve
+from app.schemas.signoff import RecomputeResult
+from app.services.rules import recompute_anomalies
 
 router = APIRouter(prefix="/plants/{plant_id}/anomalies", tags=["anomalies"])
 
@@ -37,6 +39,18 @@ async def list_anomalies(
         stmt = stmt.where(Anomaly.type == type)
     stmt = stmt.order_by(Anomaly.detected_at.desc()).limit(limit).offset(offset)
     return list((await db.scalars(stmt)).all())
+
+
+@router.post("/recompute", response_model=RecomputeResult)
+async def recompute(
+    plant_id: uuid.UUID,
+    db: AsyncSession = Depends(get_db),
+    _: Principal = Depends(require_roles(UserRole.admin, UserRole.site_lead)),
+) -> RecomputeResult:
+    plant = await get_plant_or_404(db, plant_id)
+    result = await recompute_anomalies(db, plant)
+    await db.commit()
+    return RecomputeResult(**result)
 
 
 @router.patch("/{anomaly_id}", response_model=AnomalyRead)

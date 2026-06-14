@@ -12,6 +12,7 @@ from app.api import (
     plants,
     positions,
     scans,
+    signoff,
     specifications,
     strings,
 )
@@ -28,3 +29,4 @@ api_router.include_router(anomalies.router)
 api_router.include_router(exceptions.router)
 api_router.include_router(manifests.router)
 api_router.include_router(exports.router)
+api_router.include_router(signoff.router)

@@ -26,3 +26,8 @@ class SignOff(UUIDMixin, TimestampMixin, Base):
         DateTime(timezone=True), server_default=func.now(), nullable=False
     )
     attestation_hash: Mapped[str | None] = mapped_column(String(64))
+
+    @property
+    def scope_ref(self) -> str | None:
+        """Alias exposing scope_ref_id under the API field name."""
+        return self.scope_ref_id
