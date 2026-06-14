@@ -55,8 +55,8 @@ solarscan/
 
 | # | Milestone | Status |
 |---|-----------|--------|
-| 1 | Backend foundation | in progress |
-| 2 | Scan ingest + validation (V-01..V-07) | pending |
+| 1 | Backend foundation | ✅ done (29 tests, 95% cov) |
+| 2 | Scan ingest + validation (V-01..V-07) | ✅ done (49 tests, 93% cov) |
 | 3 | Android MVP | pending |
 | 4 | Exports + supervisor console | pending |
 | 5 | End-of-string/plant rules + sign-off | pending |

@@ -106,3 +106,64 @@ async def auth_headers(client):
         return {"Authorization": f"Bearer {resp.json()['access_token']}"}
 
     return _make
+
+
+@pytest_asyncio.fixture
+async def configured_plant(client, auth_headers):
+    """A plant with a spec (Jinko regex + 6-char batch rule), one inverter/string,
+    and positions 1..26 generated. Returns admin headers and key ids."""
+    headers = await auth_headers("admin")
+    plant = (
+        await client.post(
+            "/api/plants", headers=headers, json={"name": "Config Plant", "code": "cfg"}
+        )
+    ).json()
+    pid = plant["id"]
+    await client.post(
+        f"/api/plants/{pid}/specification",
+        headers=headers,
+        json={
+            "expected_panels_per_string": 26,
+            "expected_strings_per_inverter": 1,
+            "expected_inverters": 1,
+            "panel_manufacturers": [
+                {
+                    "manufacturer": "Jinko",
+                    "model": "Tiger Neo 605W",
+                    "allowed_sn_regex": r"^4623\d{2}I\d{7}$",
+                    "batch_prefix_rules": {"shared_prefix_length": 6},
+                }
+            ],
+        },
+    )
+    inv = (
+        await client.post(
+            f"/api/plants/{pid}/inverters",
+            headers=headers,
+            json={"code": "INV1", "expected_string_count": 1},
+        )
+    ).json()
+    pv = (
+        await client.post(
+            f"/api/plants/{pid}/strings",
+            headers=headers,
+            json={
+                "inverter_id": inv["id"],
+                "code": "STR1",
+                "tracker_code": "T86",
+                "expected_panel_count": 26,
+                "walk_order_index": 1,
+            },
+        )
+    ).json()
+    await client.post(
+        f"/api/plants/{pid}/positions/generate",
+        headers=headers,
+        json={"string_id": pv["id"]},
+    )
+    return {
+        "plant_id": pid,
+        "headers": headers,
+        "inverter_id": inv["id"],
+        "string_id": pv["id"],
+    }
