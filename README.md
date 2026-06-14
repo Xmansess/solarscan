@@ -60,7 +60,9 @@ solarscan/
 | 3 | Android MVP | ✅ authored to spec (not compiled here — see [android/README.md](android/README.md)) |
 | 4 | Exports + supervisor console | ✅ done (exports + round-trip + WS + React console) |
 | 5 | End-of-string/plant rules + sign-off | ✅ done (rules + sign-off gate) |
-| 6 | Hardening + docs | pending |
+| 6 | Hardening + docs | ✅ acceptance checklist, scale seed, API docs |
+
+Backend: **68 tests, 93% coverage**. See **[docs/acceptance.md](docs/acceptance.md)** for the §13 acceptance-criteria status and **[docs/decisions.md](docs/decisions.md)** for the locked design decisions.
 
 ## Key design decisions
 
