@@ -6,6 +6,7 @@ from app.api import (
     anomalies,
     auth,
     exceptions,
+    exports,
     inverters,
     manifests,
     plants,
@@ -26,3 +27,4 @@ api_router.include_router(scans.router)
 api_router.include_router(anomalies.router)
 api_router.include_router(exceptions.router)
 api_router.include_router(manifests.router)
+api_router.include_router(exports.router)
