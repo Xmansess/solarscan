@@ -1,0 +1,20 @@
+# Normalize line endings: source is LF in the repo.
+* text=auto eol=lf
+
+# Shell scripts must stay LF even on Windows checkouts (run inside Linux containers).
+*.sh text eol=lf
+
+# Windows batch files keep CRLF.
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Export round-trip fixtures are byte-sensitive (CRLF per PRD §14). Treat as binary
+# so git never rewrites their line endings — the round-trip test compares exact bytes.
+backend/app/tests/fixtures/** -text
+
+# Binary assets
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.xlsx binary
+*.ico binary
