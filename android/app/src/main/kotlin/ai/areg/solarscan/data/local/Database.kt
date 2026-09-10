@@ -72,6 +72,21 @@ interface ScanDao {
 
     @Query("SELECT * FROM scans WHERE plantId = :plantId ORDER BY scannedAt DESC LIMIT :limit")
     fun recent(plantId: String, limit: Int): Flow<List<ScanEntity>>
+
+    @Query(
+        "SELECT * FROM scans WHERE plantId = :plantId AND inverterCode = :inv " +
+            "AND stringCode = :str ORDER BY positionIndex",
+    )
+    fun stringScans(plantId: String, inv: String, str: String): Flow<List<ScanEntity>>
+
+    @Query(
+        "DELETE FROM scans WHERE plantId = :plantId AND inverterCode = :inv " +
+            "AND stringCode = :str AND positionIndex = :pos",
+    )
+    suspend fun deleteAt(plantId: String, inv: String, str: String, pos: Int)
+
+    @Query("SELECT * FROM scans WHERE plantId = :plantId ORDER BY inverterCode, stringCode, positionIndex")
+    suspend fun allScans(plantId: String): List<ScanEntity>
 }
 
 @Dao

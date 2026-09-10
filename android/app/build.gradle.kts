@@ -18,8 +18,12 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables { useSupportLibrary = true }
 
+        // Required by the AppAuth library's manifest (redirect receiver). Any scheme is fine
+        // until the real OIDC flow is wired; the stub dev-login doesn't use it.
+        manifestPlaceholders["appAuthRedirectScheme"] = "ai.areg.solarscan"
+
         // Backend base URL — override per build/flavor. Emulator host loopback is 10.0.2.2.
-        buildConfigField("String", "API_BASE_URL", "\"http://10.0.2.2:8000/\"")
+        buildConfigField("String", "API_BASE_URL", "\"http://localhost:8000/\"")
     }
 
     signingConfigs {

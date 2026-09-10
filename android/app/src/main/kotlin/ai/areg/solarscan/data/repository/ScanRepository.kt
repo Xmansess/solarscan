@@ -149,6 +149,26 @@ class ScanRepository @Inject constructor(
 
     fun recent(plantId: String): Flow<List<ScanEntity>> = scanDao.recent(plantId, 50)
 
+    /** Live list of the given string's scans (for the string table). */
+    fun stringScans(plantId: String, inv: String, str: String): Flow<List<ScanEntity>> =
+        scanDao.stringScans(plantId, inv, str)
+
+    /** Remove the scan at a position (so the slot becomes empty again). */
+    suspend fun clearPosition(plantId: String, inv: String, str: String, position: Int) {
+        scanDao.deleteAt(plantId, inv, str, position)
+    }
+
+    /** Replace whatever is at a position with a freshly validated scan. */
+    suspend fun editPosition(
+        plantId: String, inv: String, str: String, position: Int, serial: String,
+    ): ValidationResult {
+        scanDao.deleteAt(plantId, inv, str, position)
+        return capture(plantId, inv, str, position, serial, "manual")
+    }
+
+    /** All scans for a plant (for on-device export). */
+    suspend fun allScans(plantId: String): List<ScanEntity> = scanDao.allScans(plantId)
+
     private fun ScanEntity.toDto() = ScanDto(
         client_id = clientId,
         position_ref = if (inverterCode != null && stringCode != null && positionIndex != null) {

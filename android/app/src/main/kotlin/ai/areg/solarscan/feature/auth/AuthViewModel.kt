@@ -33,7 +33,14 @@ class AuthViewModel @Inject constructor(
                 secureStore.lastEmail = email
                 onDone()
             } catch (e: Exception) {
-                error = e.message ?: "Login failed"
+                // Offline / server down: if a previous session is cached, enter anyway
+                // and reuse the saved token (PRD §1.1 offline login, 14-day window).
+                if (secureStore.token != null) {
+                    onDone()
+                } else {
+                    error = "Can't reach the server, and no saved login. " +
+                        "Connect once to sign in, then it works offline."
+                }
             } finally {
                 busy = false
             }

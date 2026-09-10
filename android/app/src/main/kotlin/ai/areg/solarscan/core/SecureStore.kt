@@ -30,6 +30,11 @@ class SecureStore @Inject constructor(@ApplicationContext context: Context) {
         get() = prefs.getString("email", null)
         set(value) = prefs.edit().putString("email", value).apply()
 
+    /** Cached plant list JSON so the picker works with no server / no internet. */
+    var cachedPlantsJson: String?
+        get() = prefs.getString("cached_plants", null)
+        set(value) = prefs.edit().putString("cached_plants", value).apply()
+
     /** Stable random passphrase for the SQLCipher database, generated once. */
     fun databasePassphrase(): ByteArray {
         val existing = prefs.getString("db_passphrase", null)
